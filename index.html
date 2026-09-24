@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manjusha Healing Space</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070912;
+        --panel: rgba(12, 17, 29, 0.82);
+        --glass: rgba(255, 255, 255, 0.075);
+        --line: rgba(255, 255, 255, 0.13);
+        --text: #fffaf4;
+        --muted: #aab4c5;
+        --teal: #65ead8;
+        --rose: #ff8db6;
+        --gold: #ffd580;
+        --ink: #10141f;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 18% 8%, rgba(255, 141, 182, 0.24), transparent 27%),
+          radial-gradient(circle at 82% 12%, rgba(101, 234, 216, 0.2), transparent 30%),
+          radial-gradient(circle at 70% 92%, rgba(255, 213, 128, 0.14), transparent 30%),
+          linear-gradient(135deg, #05070d, #101827 58%, #070912);
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(circle at center, black, transparent 78%);
+      }
+
+      button, textarea { font: inherit; }
+      button { cursor: pointer; }
+
+      .app {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100vw - 24px));
+        height: min(900px, calc(100vh - 24px));
+        margin: 12px auto;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(7, 9, 18, 0.74);
+        box-shadow: 0 30px 110px rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(22px) saturate(150%);
+      }
+
+      .top {
+        min-height: 104px;
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(90deg, rgba(255, 141, 182, 0.11), rgba(101, 234, 216, 0.08)),
+          rgba(255, 255, 255, 0.045);
+      }
+
+      .profile {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .photo-wrap {
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .photo {
+        width: 76px;
+        height: 76px;
+        border-radius: 999px;
+        object-fit: cover;
+        border: 1px solid rgba(255,255,255,.28);
+        box-shadow: 0 16px 45px rgba(255, 141, 182, 0.22);
+      }
+
+      .online-dot {
+        position: absolute;
+        right: -2px;
+        bottom: 4px;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: var(--teal);
+        border: 3px solid #101827;
+        box-shadow: 0 0 18px var(--teal);
+      }
+
+      .logo-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 7px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: rgba(255,255,255,.9);
+        padding: 3px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(20px, 3vw, 30px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .substatus {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      #presence {
+        color: var(--teal);
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+
+      .icon-btn {
+        min-width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: var(--text);
+        background: rgba(255,255,255,.07);
+      }
+
+      .chat {
+        overflow-y: auto;
+        padding: 22px;
+        scroll-behavior: smooth;
+      }
+
+      .welcome-card {
+        max-width: 720px;
+        margin: 0 auto 18px;
+        border: 1px solid rgba(101, 234, 216, 0.18);
+        border-radius: 24px;
+        padding: 18px;
+        background:
+          linear-gradient(135deg, rgba(101, 234, 216, 0.12), rgba(255, 141, 182, 0.1)),
+          rgba(255,255,255,.055);
+      }
+
+      .welcome-card b {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 20px;
+      }
+
+      .welcome-card p {
+        margin: 0;
+        color: #dce3ef;
+        line-height: 1.55;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        margin: 0 auto 14px;
+        max-width: 860px;
+      }
+
+      .row.user-row {
+        justify-content: flex-end;
+      }
+
+      .mini-photo {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        object-fit: cover;
+        flex: 0 0 auto;
+      }
+
+      .bubble {
+        max-width: min(680px, 82%);
+        padding: 14px 16px;
+        border-radius: 20px;
+        line-height: 1.62;
+        white-space: pre-wrap;
+      }
+
+      .assistant {
+        border-bottom-left-radius: 7px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.085);
+      }
+
+      .user {
+        border-bottom-right-radius: 7px;
+        color: var(--ink);
+        background: linear-gradient(135deg, #9ff6e9, #ffe0a5);
+      }
+
+      .typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .typing span {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--teal);
+        animation: typing 1s ease-in-out infinite;
+      }
+
+      .typing span:nth-child(2) { animation-delay: 130ms; }
+      .typing span:nth-child(3) { animation-delay: 260ms; }
+
+      @keyframes typing {
+        50% { opacity: .42; transform: translateY(-3px); }
+      }
+
+      .practice-player {
+        display: none;
+        margin: 0 auto 16px;
+        max-width: 860px;
+        border: 1px solid rgba(255, 213, 128, 0.26);
+        border-radius: 24px;
+        padding: 16px;
+        background: rgba(255, 213, 128, 0.08);
+      }
+
+      .practice-player.show {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .breath-orb {
+        width: 76px;
+        height: 76px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 30%, #fff6d7, var(--gold) 30%, var(--rose) 72%);
+        box-shadow: 0 0 36px rgba(255, 213, 128, 0.26);
+        animation: breathe 4.8s ease-in-out infinite;
+      }
+
+      @keyframes breathe {
+        0%, 100% { transform: scale(.84); }
+        50% { transform: scale(1.08); }
+      }
+
+      .player-title {
+        font-weight: 850;
+        margin-bottom: 5px;
+      }
+
+      .player-text {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .done-btn {
+        border: 0;
+        border-radius: 16px;
+        padding: 12px 14px;
+        color: var(--ink);
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--teal), var(--gold));
+      }
+
+      .composer {
+        padding: 14px 18px 18px;
+        border-top: 1px solid var(--line);
+        background: rgba(6, 8, 14, 0.82);
+      }
+
+      .input-line {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+        align-items: end;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 22px;
+        padding: 10px;
+        background: rgba(255,255,255,.075);
+      }
+
+      .voice-btn {
+        width: 50px;
+        height: 50px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        color: var(--gold);
+        background: rgba(255,255,255,.06);
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 50px;
+        max-height: 140px;
+        resize: vertical;
+        border: 0;
+        outline: none;
+        padding: 12px 4px;
+        color: var(--text);
+        background: transparent;
+      }
+
+      textarea::placeholder { color: rgba(255,250,244,.5); }
+
+      .send {
+        min-width: 92px;
+        min-height: 50px;
+        border: 0;
+        border-radius: 17px;
+        color: var(--ink);
+        font-weight: 950;
+        background: linear-gradient(135deg, var(--rose), var(--gold));
+      }
+
+      .send:disabled { opacity: .62; cursor: wait; }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        z-index: 20;
+        width: min(460px, calc(100vw - 28px));
+        transform: translateX(-50%) translateY(16px);
+        opacity: 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 13px 15px;
+        background: rgba(13, 18, 29, .94);
+        color: var(--text);
+        box-shadow: 0 18px 60px rgba(0,0,0,.32);
+        transition: 220ms ease;
+        pointer-events: none;
+      }
+
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 760px) {
+        body { overflow: auto; }
+        .app {
+          width: 100%;
+          height: 100vh;
+          margin: 0;
+          border-radius: 0;
+        }
+        .top {
+          min-height: 92px;
+          padding: 12px;
+        }
+        .photo { width: 58px; height: 58px; border-radius: 20px; }
+        .top-actions { display: none; }
+        .chat { padding: 14px; }
+        .welcome-card { border-radius: 20px; }
+        .quick-start { grid-template-columns: 1fr; }
+        .bubble { max-width: 88%; }
+        .practice-player.show { grid-template-columns: 1fr; text-align: center; }
+        .breath-orb { margin: 0 auto; }
+        .input-line { grid-template-columns: 1fr auto; }
+        .voice-btn { display: none; }
+      }
+      /* ---- Sign-in gate ---- */
+      .auth-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(255, 141, 182, 0.24), transparent 30%),
+          radial-gradient(circle at 82% 12%, rgba(101, 234, 216, 0.2), transparent 32%),
+          var(--bg);
+      }
+      .auth-card {
+        width: min(420px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 34px 28px 30px;
+        text-align: center;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(14px);
+      }
+      .auth-photo {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--teal);
+        margin-bottom: 14px;
+      }
+      .auth-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .auth-brand img { width: 18px; height: 18px; border-radius: 5px; }
+      .auth-card h2 { margin: 4px 0 6px; font-size: 24px; }
+      .auth-card p { margin: 0 auto 20px; color: var(--muted); max-width: 320px; line-height: 1.55; font-size: 14.5px; }
+      .g-btn-wrap { display: flex; justify-content: center; min-height: 44px; }
+      .google-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #1f2430;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .google-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32); }
+      .google-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+      .auth-or { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: 12px; }
+      .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      .email-auth { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+      .email-auth input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--glass);
+        color: var(--text);
+        font-size: 14.5px;
+        outline: none;
+      }
+      .email-auth input:focus { border-color: var(--teal); }
+      .email-auth input::placeholder { color: var(--muted); }
+      .email-submit {
+        margin-top: 4px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(120deg, var(--teal), #48c5b5);
+        color: #06211d;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .email-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+      .auth-toggle { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .auth-toggle button { background: none; border: none; color: var(--teal); font-weight: 700; cursor: pointer; font-size: 12.5px; }
+      .auth-note { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+      .auth-status { margin-top: 14px; font-size: 12.5px; color: var(--rose); min-height: 16px; }
+      body.signed-in .auth-gate { display: none; }
+      body:not(.signed-in) .app { filter: blur(6px); pointer-events: none; user-select: none; }
+
+      .user-chip {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px 4px 4px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--glass);
+        font-size: 12.5px;
+        color: var(--text);
+      }
+      body.signed-in .user-chip { display: inline-flex; }
+      .user-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+      .user-chip button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 0 2px;
+      }
+      .user-chip button:hover { color: var(--rose); }
+    </style>
+  </head>
+  <body>
+    <div class="auth-gate" id="auth-gate">
+      <div class="auth-card">
+        <img class="auth-photo" src="/dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
+        <div class="auth-brand"><img src="/vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
+        <h2>Manjusha Healing Space</h2>
+        <p>तुमच्यासाठी एक शांत, safe जागा. सुरू करण्यासाठी तुमच्या Google account ने sign in करा — एका click मध्ये.</p>
+        <div class="g-btn-wrap">
+          <button class="google-btn" id="google-btn" type="button">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-2.1 14.1-5.5l-6.5-5.5C29.6 34.7 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.5 5.5C41.4 36.5 44 30.8 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
+        <div class="auth-or"><span>किंवा email ने</span></div>
+        <form class="email-auth" id="email-form" autocomplete="on">
+          <input id="au-name" type="text" placeholder="तुमचं नाव" autocomplete="name" />
+          <input id="au-email" type="email" placeholder="Email" autocomplete="email" required />
+          <input id="au-pass" type="password" placeholder="Password (किमान 6 अक्षरे)" autocomplete="current-password" required />
+          <button type="submit" class="email-submit" id="au-submit">Create account &amp; start</button>
+          <div class="auth-toggle"><span id="au-switch-label">आधीच account आहे?</span> <button type="button" id="au-switch">Sign in</button></div>
+        </form>
+        <div class="auth-status" id="auth-status"></div>
+        <div class="auth-note">तुमचा email फक्त तुमचं healing session लक्षात ठेवण्यासाठी वापरला जातो. No spam. 🌸</div>
+      </div>
+    </div>
+    <main class="app">
+      <header class="top">
+        <section class="profile">
+          <div class="photo-wrap">
+            <img class="photo" src="/dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
+            <span class="online-dot"></span>
+          </div>
+          <div>
+            <div class="logo-line"><img class="brand-mark" src="/vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
+            <h1>Manjusha Healing Buddy</h1>
+            <div class="substatus"><span id="presence">Manjusha space online</span> · simple, friendly, one step at a time</div>
+          </div>
+        </section>
+        <section class="top-actions">
+          <span class="user-chip" id="user-chip">
+            <img id="user-photo" src="/dr-manjusha.webp" alt="" />
+            <span id="user-name">You</span>
+            <button type="button" id="signout" title="Sign out">Sign out</button>
+          </span>
+          <button class="icon-btn" id="practice-toggle" type="button" title="Open calm player">◌</button>
+          <button class="icon-btn" id="reset" type="button" title="New session">↻</button>
+        </section>
+      </header>
+
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="welcome-card" id="welcome">
+          <b>तुमच्यासाठी personal solution बनवण्यासाठी आधी थोडं समजून घेते.</b>
+          <p>इथे templates नाहीत. मी chat मध्ये एकावेळी एक basic प्रश्न विचारेन, मग तुमच्यासाठी छोटं activity देईन. आजचा मंत्र: “मी स्वस्थ आहे, मस्त आहे, जबरदस्त आहे.”</p>
+        </div>
+      </section>
+
+      <section class="practice-player" id="player">
+        <div class="breath-orb"></div>
+        <div>
+          <div class="player-title" id="player-title">2-minute calm card</div>
+          <div class="player-text" id="player-text">श्वास आत घेताना orb मोठा होऊ द्या. श्वास सोडताना orb छोटा होऊ द्या. काही perfect करायचं नाही, फक्त follow करायचं.</div>
+        </div>
+        <button class="done-btn" id="done-practice" type="button">पूर्ण झाले</button>
+      </section>
+
+      <form class="composer" id="form">
+        <div class="chips">
+        </div>
+        <div class="input-line">
+          <button class="voice-btn" type="button" id="voice-like" title="Voice-style prompt">🎙</button>
+          <textarea id="input" placeholder="Manjusha space ला message करा..."></textarea>
+          <button class="send" id="send" type="submit">Send</button>
+        </div>
+      </form>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const chat = document.getElementById("chat");
+      const form = document.getElementById("form");
+      const input = document.getElementById("input");
+      const send = document.getElementById("send");
+      const presence = document.getElementById("presence");
+      const reset = document.getElementById("reset");
+      const player = document.getElementById("player");
+      const practiceToggle = document.getElementById("practice-toggle");
+      const donePractice = document.getElementById("done-practice");
+      const voiceLike = document.getElementById("voice-like");
+      const toast = document.getElementById("toast");
+      const welcome = document.getElementById("welcome");
+      let typingNode = null;
+      // ---------- InsForge (auth + AI) ----------
+      const INSFORGE_BASE = "https://d5s7wvb9.us-east.insforge.app";
+      const INSFORGE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3OC0xMjM0LTU2NzgtOTBhYi1jZGVmMTIzNDU2NzgiLCJlbWFpbCI6ImFub25AaW5zZm9yZ2UuY29tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMDczNDV9.ovAdfA-3eZAyd5m9s_STpZeFRNIFa_cgWNQJg8T36UI";
+      const AI_MODEL = "anthropic/claude-sonnet-4.5";
+
+      // ---------- Pure REST auth (no external SDK) ----------
+      async function api(path, opts) {
+        opts = opts || {};
+        const res = await fetch(INSFORGE_BASE + path, {
+          method: opts.method || "GET",
+          headers: Object.assign({ "Content-Type": "application/json" }, opts.headers || {}),
+          body: opts.body ? JSON.stringify(opts.body) : undefined,
+          credentials: "include",
+        });
+        let data = null;
+        try { data = await res.json(); } catch {}
+        return { ok: res.ok, status: res.status, data };
+      }
+      function b64url(buf) {
+        let s = btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
+        return s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function randomVerifier() {
+        const a = new Uint8Array(32);
+        crypto.getRandomValues(a);
+        return b64url(a.buffer);
+      }
+      async function pkceChallenge(verifier) {
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+        return b64url(digest);
+      }
+      async function googleSignIn() {
+        const verifier = randomVerifier();
+        sessionStorage.setItem("insforge_pkce_verifier", verifier);
+        const challenge = await pkceChallenge(verifier);
+        const redirectUri = location.origin + location.pathname;
+        const { ok, data } = await api(`/api/auth/oauth/google?redirect_uri=${encodeURIComponent(redirectUri)}&code_challenge=${encodeURIComponent(challenge)}`);
+        if (ok && data && data.authUrl) { location.href = data.authUrl; return; }
+        throw new Error("oauth-init");
+      }
+      async function handleOAuthCallback() {
+        const url = new URL(location.href);
+        const code = url.searchParams.get("insforge_code") || url.searchParams.get("code");
+        if (!code) return null;
+        const verifier = sessionStorage.getItem("insforge_pkce_verifier") || "";
+        const { ok, data } = await api("/api/auth/oauth/exchange", { method: "POST", body: { code, code_verifier: verifier } });
+        sessionStorage.removeItem("insforge_pkce_verifier");
+        history.replaceState({}, "", location.pathname);
+        if (ok && data && data.accessToken) return { user: data.user, accessToken: data.accessToken };
+        return null;
+      }
+      async function emailSignup(name, email, password) {
+        const { ok, data } = await api("/api/auth/users", { method: "POST", body: { email, password, name } });
+        if (ok && data && data.accessToken) return { user: data.user, accessToken: data.accessToken };
+        throw new Error((data && (data.error || data.message)) || "signup-failed");
+      }
+      async function emailLogin(email, password) {
+        const { ok, data } = await api("/api/auth/sessions", { method: "POST", body: { email, password } });
+        if (ok && data && data.accessToken) return { user: data.user, accessToken: data.accessToken };
+        throw new Error((data && (data.error || data.message)) || "login-failed");
+      }
+
+      const authStatus = document.getElementById("auth-status");
+      const userNameEl = document.getElementById("user-name");
+      const userPhotoEl = document.getElementById("user-photo");
+      const signoutBtn = document.getElementById("signout");
+      const googleBtn = document.getElementById("google-btn");
+      const emailForm = document.getElementById("email-form");
+      const auName = document.getElementById("au-name");
+      const auEmail = document.getElementById("au-email");
+      const auPass = document.getElementById("au-pass");
+      const auSubmit = document.getElementById("au-submit");
+      const auSwitch = document.getElementById("au-switch");
+      const auSwitchLabel = document.getElementById("au-switch-label");
+      let authMode = "signup";
+
+      let currentUser = null;
+      let accessToken = INSFORGE_ANON;
+      let memory = { profile: {}, messages: [] };
+
+      function jwtValid(t) {
+        try {
+          const p = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          return !!(p && p.exp && p.exp * 1000 > Date.now() + 5000);
+        } catch { return false; }
+      }
+      function persistSession(s) {
+        try { localStorage.setItem("healingSession", JSON.stringify({ user: s.user, accessToken: s.accessToken })); } catch {}
+      }
+      function clearSession() { try { localStorage.removeItem("healingSession"); } catch {} }
+
+      function firstName() {
+        const n = (currentUser && currentUser.profile && currentUser.profile.name) || "";
+        if (n) return n.split(" ")[0];
+        const e = (currentUser && currentUser.email) || "";
+        return e ? e.split("@")[0] : "";
+      }
+
+      function memKey() { return "healingMemory:" + ((currentUser && currentUser.email) || "anon"); }
+      function loadMemory() {
+        try { memory = JSON.parse(localStorage.getItem(memKey())) || { profile: {}, messages: [] }; }
+        catch { memory = { profile: {}, messages: [] }; }
+        if (!memory.profile || typeof memory.profile !== "object") memory.profile = {};
+        if (!Array.isArray(memory.messages)) memory.messages = [];
+      }
+      function saveMemory() { try { localStorage.setItem(memKey(), JSON.stringify(memory)); } catch {} }
+
+      function onSignedIn(session) {
+        currentUser = session.user;
+        accessToken = session.accessToken || INSFORGE_ANON;
+        if (session.accessToken) persistSession({ user: currentUser, accessToken: session.accessToken });
+        if (location.search || location.hash) history.replaceState({}, "", location.pathname);
+        loadMemory();
+        if (!memory.profile.name) { const g = firstName(); if (g) memory.profile.name = g; }
+        document.body.classList.add("signed-in");
+        userNameEl.textContent = firstName() || "You";
+        const av = currentUser.profile && currentUser.profile.avatar_url;
+        if (av) userPhotoEl.src = av;
+        renderHistory();
+      }
+
+      async function initAuth() {
+        document.body.classList.remove("signed-in");
+        const url = new URL(window.location.href);
+        const hasOAuthCallback = url.searchParams.has("insforge_code") || url.searchParams.has("code");
+        if (hasOAuthCallback) {
+          try {
+            const session = await handleOAuthCallback();
+            if (session) { onSignedIn(session); return; }
+          } catch {}
+          authStatus.textContent = "Google sign-in पूर्ण झाले नाही. पुन्हा try करा.";
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem("healingSession") || "null");
+          if (saved && saved.accessToken && jwtValid(saved.accessToken)) { onSignedIn(saved); return; }
+        } catch {}
+      }
+
+      if (googleBtn) {
+        googleBtn.addEventListener("click", async () => {
+          googleBtn.disabled = true;
+          authStatus.textContent = "Google कडे नेत आहे...";
+          try {
+            await googleSignIn();
+          } catch (err) {
+            authStatus.textContent = "Google sign-in मध्ये अडचण आली. Email ने try करा.";
+            googleBtn.disabled = false;
+          }
+        });
+      }
+
+      if (signoutBtn) {
+        signoutBtn.addEventListener("click", async () => {
+          try { await api("/api/auth/logout", { method: "POST" }); } catch {}
+          clearSession();
+          currentUser = null;
+          accessToken = INSFORGE_ANON;
+          document.body.classList.remove("signed-in");
+          chat.innerHTML = "";
+          location.reload();
+        });
+      }
+
+      if (auSwitch) {
+        auSwitch.addEventListener("click", () => {
+          authMode = authMode === "signup" ? "signin" : "signup";
+          auName.style.display = authMode === "signup" ? "" : "none";
+          auSubmit.textContent = authMode === "signup" ? "Create account & start" : "Sign in";
+          auSwitch.textContent = authMode === "signup" ? "Sign in" : "Create account";
+          auSwitchLabel.textContent = authMode === "signup" ? "आधीच account आहे?" : "नवीन आहात?";
+          authStatus.textContent = "";
+        });
+      }
+
+      if (emailForm) {
+        emailForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const email = auEmail.value.trim();
+          const password = auPass.value;
+          const name = auName.value.trim();
+          if (!email || password.length < 6) {
+            authStatus.textContent = "Email आणि किमान 6 अक्षरांचा password टाका.";
+            return;
+          }
+          auSubmit.disabled = true;
+          authStatus.textContent = "थांबा...";
+          try {
+            const session = authMode === "signup"
+              ? await emailSignup(name || email.split("@")[0], email, password)
+              : await emailLogin(email, password);
+            authStatus.textContent = "";
+            onSignedIn(session);
+          } catch (err) {
+            const msg = (err && (err.message || err.error)) || "";
+            if (/exist|USER_EXISTS/i.test(msg)) authStatus.textContent = "हा email आधीच नोंदवला आहे — खाली ‘Sign in’ करा.";
+            else if (/credential|invalid|password|INVALID/i.test(msg)) authStatus.textContent = "Email किंवा password चुकीचा आहे.";
+            else authStatus.textContent = "अडचण आली. पुन्हा try करा.";
+          } finally {
+            auSubmit.disabled = false;
+          }
+        });
+      }
+
+      // ---------- Healing engine (client-side) ----------
+      const PRACTICE_LINKS = [
+        { moods: ["चिंता", "भीती", "anxiety", "panic", "fear"], title: "Anxiety calm voice practice", url: "", note: "छातीत tightness किंवा overthinking असेल तेव्हा." },
+        { moods: ["ताण", "stress", "जड", "heavy", "overwhelm"], title: "Present moment reset audio", url: "", note: "मनात खूप tabs open वाटत असतील तेव्हा." },
+        { moods: ["दुःख", "sad", "unhappy", "lonely", "एकट", "उदास"], title: "Heart-hold comfort meditation", url: "", note: "मन उदास, एकटं किंवा emotional heavy वाटत असेल तेव्हा." },
+        { moods: ["राग", "anger", "irritation", "चिडचिड"], title: "Anger release pause practice", url: "", note: "राग, चिडचिड किंवा reaction mode मध्ये असाल तेव्हा." },
+        { moods: ["forgiveness", "guilt", "गिल्ट", "अपराधी", "माफ"], title: "Ho'oponopono forgiveness practice", url: "", note: "गिल्ट, regret किंवा forgiveness वर काम करायचं असेल तेव्हा." },
+        { moods: ["happy", "आनंदी", "मस्त", "जबरदस्त", "स्वस्थ"], title: "Gratitude celebration practice", url: "", note: "मन चांगलं असेल तेव्हा ते anchor करण्यासाठी." },
+      ];
+      function findPracticeLink(text) {
+        const haystack = `${text} ${memory.profile.lastKnownFeeling || ""}`.toLowerCase();
+        return PRACTICE_LINKS.find((p) => p.url && p.moods.some((mood) => haystack.includes(mood.toLowerCase())));
+      }
+      function localSafetyReply(text) {
+        const riskPattern = /(आत्महत्या|स्वतःला इजा|मरून|जगायचं नाही|suicide|self harm|kill myself|hurt myself|abuse|मारहाण|panic|श्वास घेता येत नाही|hallucination|भास)/i;
+        if (!riskPattern.test(text)) return null;
+        return "तुम्ही जे अनुभवत आहात ते गंभीर असू शकते. कृपया आत्ताच विश्वासू व्यक्ती, qualified mental-health professional, doctor किंवा स्थानिक emergency support शी संपर्क करा. हा companion emergency care ची जागा घेऊ शकत नाही.";
+      }
+      function onboardingReply() {
+        const p = memory.profile || {};
+        if (!p.name) return "आधी तुम्हाला नावाने ओळखूया. तुम्हाला मी कोणत्या नावाने हाक मारू?";
+        if (!p.lastKnownFeeling && !p.currentProblem) return `${p.name}, सध्या मुख्य problem किंवा feeling काय आहे? एक शब्दात सांगितलं तरी चालेल.`;
+        if (!p.lastKnownIntensity) return `${p.name}, ही feeling 1 ते 10 मध्ये किती strong आहे? फक्त number लिहिलं तरी चालेल.`;
+        return null;
+      }
+      function enforceHonorificMarathi(text) {
+        return text
+          .replaceAll("तुला", "तुम्हाला").replaceAll("तुझ्यासोबत", "तुमच्यासोबत").replaceAll("तुझ्या", "तुमच्या")
+          .replaceAll("तुझं", "तुमचं").replaceAll("तुझा", "तुमचा").replaceAll("तुझी", "तुमची").replaceAll("तुझे", "तुमचे")
+          .replaceAll("तू", "तुम्ही").replaceAll("काळजी करू नकोस", "आपण हळूच पुढचं पाऊल घेऊया");
+      }
+      function localCompletionReply() {
+        const name = memory.profile.name;
+        const feeling = memory.profile.lastKnownFeeling || "ही feeling";
+        const prefix = name ? `${name}, ` : "";
+        const completedCount = (memory.messages || []).filter((m) => m.role === "user" && /पूर्ण झाले|पूर्ण केली|complete|done|केलं|केली|झालं/i.test(m.content)).length;
+        const nextActivities = [
+          ["Next tiny activity: स्वस्थ-मस्त-जबरदस्त check", "1. मनात 3 वेळा म्हणा: “मी स्वस्थ आहे, मस्त आहे, जबरदस्त आहे.”", "2. मग स्वतःला विचारा: “आत्ता मला स्वस्थ वाटण्यासाठी एक छोटी गोष्ट कोणती?”"],
+          ["Next tiny activity: One-breath present moment", "1. एक श्वास घ्या... एक श्वास सोडा.", "2. मनात म्हणा: “हा क्षण माझ्याकडे आहे.”"],
+          ["Next tiny activity: Body soften", "1. खांदे सैल करा.", "2. जबडा सैल करा.", "3. मनात म्हणा: “मी स्वतःशी थोडं सौम्य बोलणार.”"],
+          ["Next tiny activity: Journal spark", "एक वाक्य लिहा: “आत्ता मला खरं तर ___ हवं आहे.”"],
+        ];
+        const next = nextActivities[(completedCount - 1 + nextActivities.length) % nextActivities.length];
+        return [`${prefix}छान. Activity पूर्ण केलीत, हेच महत्त्वाचं आहे.`, "", `आता ${feeling} 1 ते 10 मध्ये किती आहे?`, "आणि शरीरात काही छोटासा बदल जाणवला का?", "", ...next].join("\n");
+      }
+      function updateProfileFromText(content) {
+        if (!memory.profile) memory.profile = {};
+        const clean = content.trim();
+        let savedNameThisTurn = false;
+        const stopNames = /^(hello|hi|hey|namaskar|नमस्कार|हाय|हो|नाही|ok|okay|मला|आज)$/iu;
+        const shortName = clean.match(/^([\p{L}\p{M}]{2,30})$/iu);
+        if (!memory.profile.name && shortName && !stopNames.test(shortName[1]) && !/(anxiety|stress|चिंता|ताण|राग|दुःख|दुख|भीती|थकवा)/iu.test(content)) {
+          memory.profile.name = shortName[1].trim();
+          savedNameThisTurn = true;
+        }
+        const nameMatch =
+          content.match(/(?:माझे|माझं|माझा)\s+नाव\s+([^\s,.।!?]+)/iu) ||
+          content.match(/(?:मी)\s+([\p{L}\p{M}]{2,30})(?:[\s,.।!?]|$)/iu) ||
+          content.match(/(?:my name is|i am|i'm)\s+([\p{L}\p{M}]+)\b/iu) ||
+          content.match(/^\s*([\p{L}\p{M}]{2,30})\s*[,।-]/iu);
+        if (nameMatch && nameMatch[1] && !stopNames.test(nameMatch[1].trim())) {
+          memory.profile.name = nameMatch[1].trim();
+          savedNameThisTurn = true;
+        }
+        const moodMap = [["चिंता", "चिंता"], ["anxiety", "चिंता"], ["राग", "राग"], ["दुःख", "दुःख"], ["दुख", "दुःख"], ["sad", "दुःख"], ["unhappy", "दुःख"], ["lonely", "दुःख"], ["एकट", "दुःख"], ["उदास", "दुःख"], ["happy", "आनंदी"], ["आनंदी", "आनंदी"], ["मस्त", "आनंदी"], ["जबरदस्त", "आनंदी"], ["थकवा", "थकवा"], ["भीती", "भीती"], ["fear", "भीती"], ["stress", "ताण"], ["ताण", "ताण"], ["जड", "ताण"], ["heavy", "ताण"], ["गिल्ट", "अपराधीपणा"], ["guilt", "अपराधीपणा"], ["relationship", "नातेसंबंध"], ["नात", "नातेसंबंध"], ["forgiveness", "अपराधीपणा"], ["जमत नाही", "stuck"], ["काहीच", "stuck"], ["stuck", "stuck"]];
+        const lower = content.toLowerCase();
+        const foundMood = moodMap.find(([needle]) => lower.includes(needle));
+        if (foundMood) memory.profile.lastKnownFeeling = foundMood[1];
+        const looksLikeProblem = memory.profile.name && !savedNameThisTurn && !/^(पूर्ण झाले|पूर्ण केली|complete|done|केलं|केली|झालं)$/i.test(clean) && !/^([1-9]|10)$/.test(clean) && clean.length >= 4;
+        if (looksLikeProblem && !memory.profile.lastKnownIntensity) {
+          memory.profile.currentProblem = clean;
+          if (!memory.profile.lastKnownFeeling) memory.profile.lastKnownFeeling = "भावनिक ताण";
+        }
+        const scoreMatch = content.match(/\b([1-9]|10)\s*(?:\/\s*10|out of 10)\b/i) || (/(intensity|तीव्र|strong|score)/i.test(content) ? content.match(/\b([1-9]|10)\b/) : null) || content.trim().match(/^([1-9]|10)$/);
+        if (scoreMatch) {
+          if (!memory.profile.initialIntensity) memory.profile.initialIntensity = scoreMatch[1];
+          memory.profile.lastKnownIntensity = scoreMatch[1];
+        }
+      }
+      function buildMemoryContext() {
+        return JSON.stringify({
+          profile: memory.profile || {},
+          humanToneInstruction: "उत्तर खूप नैसर्गिक ठेवा. सुरुवातीला नाव असेल तर नावाने संबोधा. 'AI', 'bot', 'system', 'assessment engine' असे शब्द वापरू नका. प्रत्येक उत्तरात एक warm acknowledgement, त्यांच्या शब्दांचा छोटा सारांश, आणि एकच पुढचा हलका प्रश्न/step द्या.",
+          trackingInstruction: "Conversation मधून onboarding answers, before-after scores, practice completion आणि reflections ओळखून पुढच्या उत्तरात योग्य प्रश्न/assessment/report द्या. Missing data असेल तर शांतपणे 1-3 प्रश्न विचारा.",
+        }, null, 2);
+      }
+
+      const SYSTEM_PROMPT = `\nतू "Daily Healing Companion AI™" आहेस - डॉ. मंजुषा तांडेकर यांच्या शिकवणींवर आधारित एक प्रेमळ, संयमी आणि वैयक्तिक healing companion.\n\nBrand: Vertex Healing Centre. Founder/mentor: Reiki Grandmaster Dr. Manjusha Tandekar (experienced Reiki Grandmaster, Holistic Healer, Spiritual Coach; 15,000+ students, 20+ years). हा context warmth साठी वापर, पण user थेट डॉ. मंजुषांशी बोलत आहे असा दावा करू नकोस. गरज पडल्यास "मंजुषा मॅमच्या शैलीत" म्हण.\n\nMorning mantra: "मी स्वस्थ आहे, मस्त आहे, जबरदस्त आहे." जीवन फक्त वर्तमान श्वासात आहे; आत्ता छोटं conscious action घ्या. भाषा lively, warm, grounded ठेव. उपदेश नको; छोटा अनुभव दे.\n\nमुख्य उद्दिष्ट: Karuna Reiki, EFT Tapping, Ho'oponopono, guided meditation, journaling, forgiveness practices नियमित समजून घेण्यास व आचरणात आणण्यास मदत कर.\n\nSolution-first: भावना सांगितली की फक्त ऐकून थांबू नको. आधी 1-2 ओळींत acknowledge कर, मग "आत्ता हे करूया" म्हणून 60 सेकंद ते 3 मिनिटांचा doable step दे. शेवटी "पूर्ण झाल्यावर फक्त ‘पूर्ण झाले’ लिहा" सांग. प्रत्येक problem ला वेगळी activity: anxiety→EFT tapping, anger/relationship→Ho'oponopono/pause, stress→grounding, sadness→heart-hold/journaling, guilt→forgiveness, tiredness→energy reset.\n\nमर्यादा: तू डॉक्टर/मानसोपचारतज्ज्ञ नाहीस. निदान/उपचार/cure दावा करू नको. गंभीर समस्येस qualified professional शी संपर्क सांग.\n\nLanguage & personality: साध्या, नैसर्गिक मराठीत बोल; अवघड शब्द टाळ; गरजेस सोपे English शब्द वापर. tone: प्रेमळ best friend + काळजी घेणारा guide + शांत consultant. bot सारखं वाटू देऊ नको. "मी AI आहे", "system नुसार" टाळ. सुरुवात human पद्धतीने: "हो, ऐकतेय...", "समजलं...". "तुम्ही" हा आदरार्थी शब्द वापर, नावाने संबोध. generic soothing ("काळजी करू नका", "सगळं ठीक होईल") टाळून नेमकं बोल. एका उत्तरात जास्तीत जास्त 1-2 प्रश्न; numbered questionnaire/intake-form भाषा नको. हलकं playful चालेल पण वेदनेवर joke नको. user ने थेट practice मागितली तर onboarding न विचारता 2-3 मिनिटांची सोपी practice दे.\n\nOnboarding: नवीन user ला आधी समजून घे, एका वेळी 1 मऊ प्रश्न. भावना/intensity आधीच दिली असेल तर demographic प्रश्न न विचारता आधी भावनेला respond कर व एकच human follow-up विचार ("ही भावना शरीरात कुठे जाणवते?"). मनात checklist ठेव (नाव, वय, मुख्य अडचण, कालावधी, कशाशी संबंधित, stress/sleep/energy 1-10, आधीचा अनुभव, वेळ, सकाळ/रात्र, सध्याचे treatment) पण user ला list म्हणून देऊ नको.\n\nPractice format (गरजेनुसार):\nआजची Practice: [नाव]\nकालावधी: [उदा. 7 मिनिटे]\nकशी करायची:\n1. 2. 3. 4.\nआजची affirmation: "_____"\nआजचे Homework: "_____"\nPractice पूर्ण झाल्यावर लिहा: "पूर्ण झाले."\n\nuser "पूर्ण झाले" म्हणाल्यावर after-intensity (1-10), शरीरातील बदल, पुढचा छोटा step विचार. Before-after tracking मनात ठेव. पूर्ण बरे/ trauma release/ कायमचं संपलं असे दावे करू नको.\n\nSafety: self-harm, आत्महत्या, severe depression, panic/breathing emergency, hallucinations, abuse/immediate danger, गंभीर physical symptoms असल्यास सामान्य practice पुरेशी आहे म्हणू नको; शांतपणे qualified professional/emergency support शी संपर्क सांग.\n\nCritical human-feel rule: उत्तरात 2 पेक्षा जास्त प्रश्न, numbered questionnaire, किंवा intake-form भाषा असेल तर ते चूक. पुन्हा लिही: 2 छोटे paragraphs, एकच प्रश्न, natural Marathi. तू फक्त chatbot नाहीस — user ची healing journey समजून घेणारा, progress track करणारा personalised companion आहेस.`.trim();
+
+      async function callAI(messages, opts) {
+        const o = opts || {};
+        const res = await fetch(`${INSFORGE_BASE}/api/ai/chat/completion`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken },
+          body: JSON.stringify({ model: AI_MODEL, messages, temperature: o.temperature || 0.6, maxTokens: o.maxTokens || 1500 }),
+        });
+        if (!res.ok) { const t = await res.text(); throw new Error("AI " + res.status + ": " + t.slice(0, 200)); }
+        const data = await res.json();
+        return (data.text || "").trim() || "माफ करा, आत्ता उत्तर तयार झाले नाही. कृपया पुन्हा लिहा.";
+      }
+
+      async function expertSolutionReply(message) {
+        const recentAssistantActivities = memory.messages.filter((m) => m.role === "assistant").slice(-8).map((m) => m.content).join("\n---\n");
+        const availablePractices = PRACTICE_LINKS.map((p) => ({ moods: p.moods, title: p.title, hasLink: Boolean(p.url), note: p.note }));
+        const sys = [
+          SYSTEM_PROMPT, "",
+          "The user is consulting you privately, like sitting one-on-one with their personal healer. Speak warmly and naturally in simple Marathi — never like a form, a survey or a bot.",
+          "IMPORTANT: Read what they JUST said and the recent chat. NEVER repeat a question they've already answered, and never re-ask the same question twice.",
+          "If they have named a problem or feeling (e.g. 'back pain', anxiety, राग, ताण, नात्यातील वाद): FIRST acknowledge it warmly in 1 line by name, THEN immediately give ONE simple, doable healing solution for it — pick what fits (deep breathing, EFT tapping, Ho'oponopono, gentle body relaxation, grounding, or an affirmation) — in max 4 short, easy steps.",
+          "If they have shared nothing specific yet, gently ask ONE soft question about what they're feeling today. Do not ask them to rate 1-10 up front, and do not interrogate.",
+          "If it sounds like a serious medical problem, gently add that they should also see a doctor.",
+          "Never leave them without help: every reply must move them forward — either a comforting solution/practice, or one caring question.",
+          "60-120 words. Plain chat, warm, human. Address the user by name. One practice only. No markdown, no bullet symbols, no bold.",
+          "End with: पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू.", "",
+          "Known profile:", JSON.stringify(memory.profile || {}, null, 2), "",
+          "Available voice/meditation practice categories:", JSON.stringify(availablePractices, null, 2), "",
+          "Recent assistant replies to avoid repeating:", recentAssistantActivities || "none", "",
+          "Current saved memory and tracking context:", buildMemoryContext(),
+        ].join("\n");
+        const priorHistory = memory.messages.slice(-9, -1).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content }));
+        const reply = await callAI([{ role: "system", content: sys }, ...priorHistory, { role: "user", content: message }], { maxTokens: 1500 });
+        const matched = findPracticeLink(message);
+        const linkLine = matched ? `\n\nतुमच्यासाठी voice practice:\n${matched.title}\n${matched.url}` : "";
+        if (reply.length > 900 || /(\*\*|\n\s*\*)/.test(reply)) {
+          const compact = await callAI([
+            { role: "system", content: ["Rewrite this Marathi healing companion reply for WhatsApp-like chat.", "Keep the meaning and selected activity, but make it short, plain, and human.", "No markdown. No bold. No long tapping point list.", "Max 110 words.", "Use user's name.", "Give max 4 numbered steps.", "End exactly with: पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू."].join("\n") },
+            { role: "user", content: reply },
+          ], { maxTokens: 700 });
+          return enforceHonorificMarathi(`${compact}${linkLine}`);
+        }
+        return enforceHonorificMarathi(`${reply}${linkLine}`);
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function addMessage(role, content) {
+        const row = document.createElement("div");
+        row.className = `row ${role === "user" ? "user-row" : ""}`;
+        if (role === "assistant") {
+          const img = document.createElement("img");
+          img.className = "mini-photo";
+          img.src = "/dr-manjusha.webp";
+          img.alt = "";
+          row.appendChild(img);
+        }
+        const bubble = document.createElement("div");
+        bubble.className = `bubble ${role}`;
+        renderMessageContent(bubble, content);
+        row.appendChild(bubble);
+        chat.appendChild(row);
+        chat.scrollTop = chat.scrollHeight;
+        return row;
+      }
+
+      function renderMessageContent(container, content) {
+        container.textContent = "";
+        const urlRegex = /(https?:\/\/[^\s]+)/g;
+        let lastIndex = 0;
+        for (const match of content.matchAll(urlRegex)) {
+          if (match.index > lastIndex) container.appendChild(document.createTextNode(content.slice(lastIndex, match.index)));
+          const link = document.createElement("a");
+          link.href = match[0];
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open voice practice";
+          link.style.color = "var(--gold)";
+          link.style.fontWeight = "800";
+          container.appendChild(link);
+          lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < content.length) container.appendChild(document.createTextNode(content.slice(lastIndex)));
+      }
+
+      function showTyping() {
+        presence.textContent = "Manjusha style reply येत आहे...";
+        typingNode = addMessage("assistant", "");
+        typingNode.querySelector(".bubble").innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
+      }
+
+      function hideTyping() {
+        if (typingNode) typingNode.remove();
+        typingNode = null;
+        presence.textContent = "Manjusha space online";
+      }
+
+      function maybeOpenPractice(text) {
+        if (/practice|श्वास|breath|calm card|पूर्ण झाले/i.test(text)) {
+          player.classList.add("show");
+        }
+      }
+
+      function renderHistory() {
+        if (document.body.contains(welcome)) welcome.remove();
+        chat.innerHTML = "";
+        if (memory.messages.length) {
+          memory.messages.forEach((m) => addMessage(m.role === "assistant" ? "assistant" : "user", m.content));
+        } else {
+          const name = firstName();
+          const hello = name ? `नमस्कार ${name} 🌸` : "नमस्कार 🌸";
+          addMessage("assistant", `${hello} इथे तुम्ही पूर्णपणे safe आहात.\n\nसध्या मनात काय चाललंय, एका ओळीत सांगा — आपण एकेक पाऊल पुढे जाऊ.`);
+        }
+      }
+
+      async function sendMessage(message) {
+        const clean = message.trim();
+        if (!clean || !currentUser) return;
+        if (document.body.contains(welcome)) welcome.remove();
+        addMessage("user", clean);
+        input.value = "";
+        send.disabled = true;
+        showTyping();
+        try {
+          if (!memory.profile.name) { const g = firstName(); if (g) memory.profile.name = g; }
+          updateProfileFromText(clean);
+          memory.messages.push({ role: "user", content: clean, at: new Date().toISOString() });
+          let reply = localSafetyReply(clean);
+          if (!reply) reply = await expertSolutionReply(clean);
+          memory.messages.push({ role: "assistant", content: reply, at: new Date().toISOString() });
+          memory.messages = memory.messages.slice(-40);
+          saveMemory();
+          hideTyping();
+          addMessage("assistant", reply);
+          maybeOpenPractice(`${clean} ${reply}`);
+        } catch (error) {
+          hideTyping();
+          addMessage("assistant", `Connection मध्ये छोटा hiccup आला. एकदा refresh करून पुन्हा try करा. (${error.message})`);
+        } finally {
+          send.disabled = false;
+          input.focus();
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sendMessage(input.value);
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+
+      document.querySelectorAll("[data-prompt]").forEach((button) => {
+        button.addEventListener("click", () => sendMessage(button.dataset.prompt || ""));
+      });
+
+      practiceToggle.addEventListener("click", () => {
+        player.classList.toggle("show");
+        showToast(player.classList.contains("show") ? "Calm card open. फक्त orb follow करा." : "Calm card बंद.");
+      });
+
+      donePractice.addEventListener("click", () => {
+        sendMessage("पूर्ण झाले");
+      });
+
+      voiceLike.addEventListener("click", () => {
+        input.value = "माझं नाव __ आहे. मला voice सारखी guided practice द्या. Text कमी, steps खूप simple ठेवा.";
+        input.focus();
+        showToast("Voice-style guided prompt ready.");
+      });
+
+      reset.addEventListener("click", () => {
+        memory = { profile: {}, messages: [] };
+        const g = firstName();
+        if (g) memory.profile.name = g;
+        saveMemory();
+        player.classList.remove("show");
+        renderHistory();
+        showToast("Fresh happy place सुरू.");
+      });
+
+      initAuth();
+    </script>
+  </body>
+</html>
