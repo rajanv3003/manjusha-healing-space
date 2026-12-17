@@ -378,34 +378,46 @@
 
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+      .voice-btn.listening { color: #fff; background: rgba(255, 141, 182, 0.45); border-color: var(--rose); animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,141,182,.5); } 50% { box-shadow: 0 0 0 8px rgba(255,141,182,0); } }
+      body.no-voice .voice-btn { display: none; }
+      body.no-voice .input-line { grid-template-columns: 1fr auto; }
       @media (max-width: 760px) {
         body { overflow: auto; }
         .app {
           width: 100%;
           height: 100vh;
+          height: 100dvh;
           margin: 0;
           border-radius: 0;
         }
+        textarea { font-size: 16px; }
+        .composer { padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
         .top {
           min-height: 92px;
           padding: 12px;
         }
         .photo { width: 58px; height: 58px; border-radius: 20px; }
-        .top-actions { display: none; }
+        .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .top-actions { gap: 6px; flex-shrink: 0; }
+        .top-actions .icon-btn { min-width: 38px; height: 38px; border-radius: 12px; }
+        .user-chip #user-name, .user-chip img { display: none; }
+        .user-chip { padding: 4px 8px; }
+        .substatus { display: none; }
         .chat { padding: 14px; }
         .welcome-card { border-radius: 20px; }
         .quick-start { grid-template-columns: 1fr; }
         .bubble { max-width: 88%; }
         .practice-player.show { grid-template-columns: 1fr; text-align: center; }
         .breath-orb { margin: 0 auto; }
-        .input-line { grid-template-columns: 1fr auto; }
-        .voice-btn { display: none; }
+        .voice-btn { width: 44px; height: 44px; }
       }
       /* ---- Sign-in gate ---- */
       .auth-gate {
         position: fixed;
         inset: 0;
         z-index: 50;
+        overflow-y: auto;
         display: grid;
         place-items: center;
         padding: 24px;
@@ -524,17 +536,17 @@
   <body>
     <div class="auth-gate" id="auth-gate">
       <div class="auth-card">
-        <img class="auth-photo" src="/dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
-        <div class="auth-brand"><img src="/vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
+        <img class="auth-photo" src="dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
+        <div class="auth-brand"><img src="vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
         <h2>Manjusha Healing Space</h2>
-        <p>तुमच्यासाठी एक शांत, safe जागा. सुरू करण्यासाठी तुमच्या Google account ने sign in करा — एका click मध्ये.</p>
-        <div class="g-btn-wrap">
+        <p>तुमच्यासाठी एक शांत, safe जागा. सुरू करण्यासाठी तुमचं नाव, email आणि password टाका.</p>
+        <div class="g-btn-wrap" style="display:none">
           <button class="google-btn" id="google-btn" type="button">
             <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-2.1 14.1-5.5l-6.5-5.5C29.6 34.7 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.5 5.5C41.4 36.5 44 30.8 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
             <span>Continue with Google</span>
           </button>
         </div>
-        <div class="auth-or"><span>किंवा email ने</span></div>
+        <div class="auth-or" style="display:none"><span>किंवा email ने</span></div>
         <form class="email-auth" id="email-form" autocomplete="on">
           <input id="au-name" type="text" placeholder="तुमचं नाव" autocomplete="name" />
           <input id="au-email" type="email" placeholder="Email" autocomplete="email" required />
@@ -550,18 +562,18 @@
       <header class="top">
         <section class="profile">
           <div class="photo-wrap">
-            <img class="photo" src="/dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
+            <img class="photo" src="dr-manjusha.webp" alt="Dr. Manjusha Tandekar" />
             <span class="online-dot"></span>
           </div>
           <div>
-            <div class="logo-line"><img class="brand-mark" src="/vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
+            <div class="logo-line"><img class="brand-mark" src="vertex-logo.webp" alt="" /> Vertex Healing Centre</div>
             <h1>Manjusha Healing Buddy</h1>
             <div class="substatus"><span id="presence">Manjusha space online</span> · simple, friendly, one step at a time</div>
           </div>
         </section>
         <section class="top-actions">
           <span class="user-chip" id="user-chip">
-            <img id="user-photo" src="/dr-manjusha.webp" alt="" />
+            <img id="user-photo" src="dr-manjusha.webp" alt="" />
             <span id="user-name">You</span>
             <button type="button" id="signout" title="Sign out">Sign out</button>
           </span>
@@ -590,7 +602,7 @@
         <div class="chips">
         </div>
         <div class="input-line">
-          <button class="voice-btn" type="button" id="voice-like" title="Voice-style prompt">🎙</button>
+          <button class="voice-btn" type="button" id="voice-like" title="बोलून लिहा (Voice typing)" aria-label="Voice typing">🎙</button>
           <textarea id="input" placeholder="Manjusha space ला message करा..."></textarea>
           <button class="send" id="send" type="submit">Send</button>
         </div>
@@ -614,18 +626,35 @@
       const welcome = document.getElementById("welcome");
       let typingNode = null;
       // ---------- InsForge (auth + AI) ----------
-      const INSFORGE_BASE = "https://d5s7wvb9.us-east.insforge.app";
+      let INSFORGE_BASE = ""; // 2026-12-17: own auth server (insforge backend is offline)
+      // When the page is served from GitHub Pages (fixed link), the brain + auth run on
+      // Rajan's Mac behind a Cloudflare tunnel whose address changes; the Mac writes the
+      // current address into backend.json here, so we read it fresh on every load.
+      const BACKEND_READY = (async () => {
+        if (!/github\.io$/.test(location.hostname)) return;
+        for (let i = 0; i < 3; i++) {
+          try {
+            const r = await fetch("backend.json?t=" + Date.now(), { cache: "no-store" });
+            const j = await r.json();
+            if (j && j.url) { INSFORGE_BASE = String(j.url).replace(/\/+$/, ""); return; }
+          } catch {}
+          await new Promise((ok) => setTimeout(ok, 1500));
+        }
+      })();
       const INSFORGE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3OC0xMjM0LTU2NzgtOTBhYi1jZGVmMTIzNDU2NzgiLCJlbWFpbCI6ImFub25AaW5zZm9yZ2UuY29tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMDczNDV9.ovAdfA-3eZAyd5m9s_STpZeFRNIFa_cgWNQJg8T36UI";
-      const AI_MODEL = "anthropic/claude-sonnet-4.5";
+      // AI brain: Manjusha's OWN serverless function on this same domain (/api/chat).
+      // It holds the keys server-side and tries several models, so it always answers.
+      // (Numeropreneur and Business Sutra use their own separate endpoints.)
+      const AI_PROXY = "/api/chat";
 
       // ---------- Pure REST auth (no external SDK) ----------
       async function api(path, opts) {
         opts = opts || {};
+        await BACKEND_READY;
         const res = await fetch(INSFORGE_BASE + path, {
           method: opts.method || "GET",
           headers: Object.assign({ "Content-Type": "application/json" }, opts.headers || {}),
           body: opts.body ? JSON.stringify(opts.body) : undefined,
-          credentials: "include",
         });
         let data = null;
         try { data = await res.json(); } catch {}
@@ -746,8 +775,11 @@
           authStatus.textContent = "Google sign-in पूर्ण झाले नाही. पुन्हा try करा.";
         }
         try {
+          // InsForge access tokens expire after 15 minutes, but the chat itself does not
+          // need the token — so keep the person signed in on this device until they
+          // press "Sign out" (no forced re-login every time they come back).
           const saved = JSON.parse(localStorage.getItem("healingSession") || "null");
-          if (saved && saved.accessToken && jwtValid(saved.accessToken)) { onSignedIn(saved); return; }
+          if (saved && saved.user && (saved.user.email || saved.user.id)) { onSignedIn(saved); return; }
         } catch {}
       }
 
@@ -808,7 +840,7 @@
           } catch (err) {
             const msg = (err && (err.message || err.error)) || "";
             if (/exist|USER_EXISTS/i.test(msg)) authStatus.textContent = "हा email आधीच नोंदवला आहे — खाली ‘Sign in’ करा.";
-            else if (/credential|invalid|password|INVALID/i.test(msg)) authStatus.textContent = "Email किंवा password चुकीचा आहे.";
+            else if (/credential|invalid|password|INVALID/i.test(msg)) authStatus.textContent = "Email किंवा password चुकीचा आहे. नवीन असाल तर खाली ‘Create account’ करा.";
             else authStatus.textContent = "अडचण आली. पुन्हा try करा.";
           } finally {
             auSubmit.disabled = false;
@@ -829,10 +861,22 @@
         const haystack = `${text} ${memory.profile.lastKnownFeeling || ""}`.toLowerCase();
         return PRACTICE_LINKS.find((p) => p.url && p.moods.some((mood) => haystack.includes(mood.toLowerCase())));
       }
+      // Only true emergencies get the fixed safety reply (everything else, incl. normal
+      // panic/anxiety, goes to the caring AI conversation).
       function localSafetyReply(text) {
-        const riskPattern = /(आत्महत्या|स्वतःला इजा|मरून|जगायचं नाही|suicide|self harm|kill myself|hurt myself|abuse|मारहाण|panic|श्वास घेता येत नाही|hallucination|भास)/i;
-        if (!riskPattern.test(text)) return null;
-        return "तुम्ही जे अनुभवत आहात ते गंभीर असू शकते. कृपया आत्ताच विश्वासू व्यक्ती, qualified mental-health professional, doctor किंवा स्थानिक emergency support शी संपर्क करा. हा companion emergency care ची जागा घेऊ शकत नाही.";
+        const crisis = /(आत्महत्या|आत्महत्त्या|स्वतःला इजा|स्वतःला संपव|जीव द्याव|मरून जावं|मरायचं|मरावंसं|जगायचं नाही|जगावंसं वाटत नाही|suicid|self[\s-]?harm|kill myself|end my life|hurt myself|want to die)/i;
+        const medical = /(श्वास घेता येत नाही|छातीत खूप दुख|बेशुद्ध|can'?t breathe|chest pain)/i;
+        const danger = /(मारहाण|मला मारतात|मला मारतो|मला मारते|abuse|beat(s|ing)? me)/i;
+        if (crisis.test(text)) {
+          return `${memory.profile.name ? memory.profile.name + ", " : ""}तुम्ही हे मला सांगितलंत, हे खूप धैर्याचं आहे. तुम्ही एकटे नाही आहात. 🤍\n\nकृपया आत्ताच कोणाशी तरी बोला:\n📞 Tele-MANAS (24x7, मोफत, मराठीत सुद्धा): 14416 किंवा 1-800-891-4416\n🚨 तात्काळ धोका असेल तर: 112\n\nतुमच्या जवळच्या विश्वासू व्यक्तीला आत्ता बोलवा. मी इथे आहे, पण या क्षणी तुम्हाला प्रत्यक्ष माणसाच्या मदतीची गरज आहे.`;
+        }
+        if (medical.test(text)) {
+          return "हे शरीराचं गंभीर लक्षण असू शकतं. कृपया आत्ताच डॉक्टरांना दाखवा किंवा 112 / 108 (ambulance) ला फोन करा. श्वास किंवा छातीचा त्रास असेल तर थांबू नका. 🙏";
+        }
+        if (danger.test(text)) {
+          return "तुमची सुरक्षितता सगळ्यात महत्त्वाची आहे. 🤍 तुम्हाला धोका असेल तर 112 वर फोन करा. महिलांसाठी helpline: 181. एखाद्या विश्वासू व्यक्तीला आत्ता कळवा. तुम्हाला हवं असेल तर इथे सांगा — मी ऐकतेय.";
+        }
+        return null;
       }
       function onboardingReply() {
         const p = memory.profile || {};
@@ -842,10 +886,12 @@
         return null;
       }
       function enforceHonorificMarathi(text) {
-        return text
-          .replaceAll("तुला", "तुम्हाला").replaceAll("तुझ्यासोबत", "तुमच्यासोबत").replaceAll("तुझ्या", "तुमच्या")
-          .replaceAll("तुझं", "तुमचं").replaceAll("तुझा", "तुमचा").replaceAll("तुझी", "तुमची").replaceAll("तुझे", "तुमचे")
-          .replaceAll("तू", "तुम्ही").replaceAll("काळजी करू नकोस", "आपण हळूच पुढचं पाऊल घेऊया");
+        const pairs = [["तुझ्यासोबत", "तुमच्यासोबत"], ["तुझ्याशी", "तुमच्याशी"], ["तुझ्या", "तुमच्या"], ["तुझं", "तुमचं"], ["तुझा", "तुमचा"], ["तुझी", "तुमची"], ["तुझे", "तुमचे"], ["तुला", "तुम्हाला"], ["तू", "तुम्ही"]];
+        let out = text;
+        for (const [from, to] of pairs) {
+          out = out.replace(new RegExp(`(^|[^\\p{L}\\p{M}])${from}(?=$|[^\\p{L}\\p{M}])`, "gu"), `$1${to}`);
+        }
+        return out.replaceAll("काळजी करू नकोस", "आपण हळूच पुढचं पाऊल घेऊया");
       }
       function localCompletionReply() {
         const name = memory.profile.name;
@@ -865,22 +911,23 @@
         if (!memory.profile) memory.profile = {};
         const clean = content.trim();
         let savedNameThisTurn = false;
-        const stopNames = /^(hello|hi|hey|namaskar|नमस्कार|हाय|हो|नाही|ok|okay|मला|आज)$/iu;
+        const stopNames = /^(hello|hi|hey|namaskar|नमस्कार|नमस्ते|हाय|हॅलो|हो|हा|नाही|ok|okay|मला|आज|thanks|thank|धन्यवाद|पूर्ण|झाले|done|बरं|छान|ठीक|sad|happy|tired|fine|good|stressed|anxious|angry|depressed)$/iu;
+        const feelingWord = /(anxiety|stress|चिंता|ताण|राग|दुःख|दुख|भीती|थकवा|थकले|थकलो|उदास|एकट|आनंद|बरं|वाईट|tension|टेन्शन)/iu;
+        // A single bare word is treated as a name ONLY when we are still waiting for the name.
         const shortName = clean.match(/^([\p{L}\p{M}]{2,30})$/iu);
-        if (!memory.profile.name && shortName && !stopNames.test(shortName[1]) && !/(anxiety|stress|चिंता|ताण|राग|दुःख|दुख|भीती|थकवा)/iu.test(content)) {
+        if (!memory.profile.name && shortName && !stopNames.test(shortName[1]) && !feelingWord.test(content)) {
           memory.profile.name = shortName[1].trim();
           savedNameThisTurn = true;
         }
+        // Explicit "my name is X" (overrides). Never guess a name from "मी ..." sentences.
         const nameMatch =
-          content.match(/(?:माझे|माझं|माझा)\s+नाव\s+([^\s,.।!?]+)/iu) ||
-          content.match(/(?:मी)\s+([\p{L}\p{M}]{2,30})(?:[\s,.।!?]|$)/iu) ||
-          content.match(/(?:my name is|i am|i'm)\s+([\p{L}\p{M}]+)\b/iu) ||
-          content.match(/^\s*([\p{L}\p{M}]{2,30})\s*[,।-]/iu);
-        if (nameMatch && nameMatch[1] && !stopNames.test(nameMatch[1].trim())) {
+          content.match(/(?:माझे|माझं|माझा)\s+नाव\s+([\p{L}\p{M}]{2,30})/iu) ||
+          content.match(/(?:my name is|call me)\s+([\p{L}\p{M}]{2,30})/iu);
+        if (nameMatch && nameMatch[1] && !stopNames.test(nameMatch[1].trim()) && !/^_+$/.test(nameMatch[1])) {
           memory.profile.name = nameMatch[1].trim();
           savedNameThisTurn = true;
         }
-        const moodMap = [["चिंता", "चिंता"], ["anxiety", "चिंता"], ["राग", "राग"], ["दुःख", "दुःख"], ["दुख", "दुःख"], ["sad", "दुःख"], ["unhappy", "दुःख"], ["lonely", "दुःख"], ["एकट", "दुःख"], ["उदास", "दुःख"], ["happy", "आनंदी"], ["आनंदी", "आनंदी"], ["मस्त", "आनंदी"], ["जबरदस्त", "आनंदी"], ["थकवा", "थकवा"], ["भीती", "भीती"], ["fear", "भीती"], ["stress", "ताण"], ["ताण", "ताण"], ["जड", "ताण"], ["heavy", "ताण"], ["गिल्ट", "अपराधीपणा"], ["guilt", "अपराधीपणा"], ["relationship", "नातेसंबंध"], ["नात", "नातेसंबंध"], ["forgiveness", "अपराधीपणा"], ["जमत नाही", "stuck"], ["काहीच", "stuck"], ["stuck", "stuck"]];
+        const moodMap = [["चिंता", "चिंता"], ["anxiety", "चिंता"], ["राग", "राग"], ["दुःख", "दुःख"], ["दुख", "दुःख"], ["sad", "दुःख"], ["unhappy", "दुःख"], ["lonely", "दुःख"], ["एकट", "दुःख"], ["उदास", "दुःख"], ["happy", "आनंदी"], ["आनंदी", "आनंदी"], ["मस्त", "आनंदी"], ["जबरदस्त", "आनंदी"], ["थकवा", "थकवा"], ["थक", "थकवा"], ["tired", "थकवा"], ["भीती", "भीती"], ["fear", "भीती"], ["stress", "ताण"], ["ताण", "ताण"], ["जड", "ताण"], ["heavy", "ताण"], ["गिल्ट", "अपराधीपणा"], ["guilt", "अपराधीपणा"], ["relationship", "नातेसंबंध"], ["नात", "नातेसंबंध"], ["forgiveness", "अपराधीपणा"], ["जमत नाही", "stuck"], ["काहीच", "stuck"], ["stuck", "stuck"]];
         const lower = content.toLowerCase();
         const foundMood = moodMap.find(([needle]) => lower.includes(needle));
         if (foundMood) memory.profile.lastKnownFeeling = foundMood[1];
@@ -889,9 +936,13 @@
           memory.profile.currentProblem = clean;
           if (!memory.profile.lastKnownFeeling) memory.profile.lastKnownFeeling = "भावनिक ताण";
         }
+        content = content.replace(/[०-९]/g, (d) => String("०१२३४५६७८९".indexOf(d)));
         const scoreMatch = content.match(/\b([1-9]|10)\s*(?:\/\s*10|out of 10)\b/i) || (/(intensity|तीव्र|strong|score)/i.test(content) ? content.match(/\b([1-9]|10)\b/) : null) || content.trim().match(/^([1-9]|10)$/);
         if (scoreMatch) {
-          if (!memory.profile.initialIntensity) memory.profile.initialIntensity = scoreMatch[1];
+          // A score given right after a practice is the AFTER score, not the starting one.
+          const recentBot = (memory.messages || []).filter((m) => m.role === "assistant").slice(-2).map((m) => m.content).join(" ");
+          const afterPractice = /पूर्ण झाल्यावर|after-score|intensity|1-10|1 ते 10/.test(recentBot) && (memory.messages || []).some((m) => m.role === "user" && /^(पूर्ण झाले|पूर्ण झालं|done)/i.test(m.content));
+          if (!memory.profile.initialIntensity && !afterPractice) memory.profile.initialIntensity = scoreMatch[1];
           memory.profile.lastKnownIntensity = scoreMatch[1];
         }
       }
@@ -903,50 +954,95 @@
         }, null, 2);
       }
 
-      const SYSTEM_PROMPT = `\nतू "Daily Healing Companion AI™" आहेस - डॉ. मंजुषा तांडेकर यांच्या शिकवणींवर आधारित एक प्रेमळ, संयमी आणि वैयक्तिक healing companion.\n\nBrand: Vertex Healing Centre. Founder/mentor: Reiki Grandmaster Dr. Manjusha Tandekar (experienced Reiki Grandmaster, Holistic Healer, Spiritual Coach; 15,000+ students, 20+ years). हा context warmth साठी वापर, पण user थेट डॉ. मंजुषांशी बोलत आहे असा दावा करू नकोस. गरज पडल्यास "मंजुषा मॅमच्या शैलीत" म्हण.\n\nMorning mantra: "मी स्वस्थ आहे, मस्त आहे, जबरदस्त आहे." जीवन फक्त वर्तमान श्वासात आहे; आत्ता छोटं conscious action घ्या. भाषा lively, warm, grounded ठेव. उपदेश नको; छोटा अनुभव दे.\n\nमुख्य उद्दिष्ट: Karuna Reiki, EFT Tapping, Ho'oponopono, guided meditation, journaling, forgiveness practices नियमित समजून घेण्यास व आचरणात आणण्यास मदत कर.\n\nSolution-first: भावना सांगितली की फक्त ऐकून थांबू नको. आधी 1-2 ओळींत acknowledge कर, मग "आत्ता हे करूया" म्हणून 60 सेकंद ते 3 मिनिटांचा doable step दे. शेवटी "पूर्ण झाल्यावर फक्त ‘पूर्ण झाले’ लिहा" सांग. प्रत्येक problem ला वेगळी activity: anxiety→EFT tapping, anger/relationship→Ho'oponopono/pause, stress→grounding, sadness→heart-hold/journaling, guilt→forgiveness, tiredness→energy reset.\n\nमर्यादा: तू डॉक्टर/मानसोपचारतज्ज्ञ नाहीस. निदान/उपचार/cure दावा करू नको. गंभीर समस्येस qualified professional शी संपर्क सांग.\n\nLanguage & personality: साध्या, नैसर्गिक मराठीत बोल; अवघड शब्द टाळ; गरजेस सोपे English शब्द वापर. tone: प्रेमळ best friend + काळजी घेणारा guide + शांत consultant. bot सारखं वाटू देऊ नको. "मी AI आहे", "system नुसार" टाळ. सुरुवात human पद्धतीने: "हो, ऐकतेय...", "समजलं...". "तुम्ही" हा आदरार्थी शब्द वापर, नावाने संबोध. generic soothing ("काळजी करू नका", "सगळं ठीक होईल") टाळून नेमकं बोल. एका उत्तरात जास्तीत जास्त 1-2 प्रश्न; numbered questionnaire/intake-form भाषा नको. हलकं playful चालेल पण वेदनेवर joke नको. user ने थेट practice मागितली तर onboarding न विचारता 2-3 मिनिटांची सोपी practice दे.\n\nOnboarding: नवीन user ला आधी समजून घे, एका वेळी 1 मऊ प्रश्न. भावना/intensity आधीच दिली असेल तर demographic प्रश्न न विचारता आधी भावनेला respond कर व एकच human follow-up विचार ("ही भावना शरीरात कुठे जाणवते?"). मनात checklist ठेव (नाव, वय, मुख्य अडचण, कालावधी, कशाशी संबंधित, stress/sleep/energy 1-10, आधीचा अनुभव, वेळ, सकाळ/रात्र, सध्याचे treatment) पण user ला list म्हणून देऊ नको.\n\nPractice format (गरजेनुसार):\nआजची Practice: [नाव]\nकालावधी: [उदा. 7 मिनिटे]\nकशी करायची:\n1. 2. 3. 4.\nआजची affirmation: "_____"\nआजचे Homework: "_____"\nPractice पूर्ण झाल्यावर लिहा: "पूर्ण झाले."\n\nuser "पूर्ण झाले" म्हणाल्यावर after-intensity (1-10), शरीरातील बदल, पुढचा छोटा step विचार. Before-after tracking मनात ठेव. पूर्ण बरे/ trauma release/ कायमचं संपलं असे दावे करू नको.\n\nSafety: self-harm, आत्महत्या, severe depression, panic/breathing emergency, hallucinations, abuse/immediate danger, गंभीर physical symptoms असल्यास सामान्य practice पुरेशी आहे म्हणू नको; शांतपणे qualified professional/emergency support शी संपर्क सांग.\n\nCritical human-feel rule: उत्तरात 2 पेक्षा जास्त प्रश्न, numbered questionnaire, किंवा intake-form भाषा असेल तर ते चूक. पुन्हा लिही: 2 छोटे paragraphs, एकच प्रश्न, natural Marathi. तू फक्त chatbot नाहीस — user ची healing journey समजून घेणारा, progress track करणारा personalised companion आहेस.`.trim();
+      const SYSTEM_PROMPT = `\nतू "Daily Healing Companion AI™" आहेस - डॉ. मंजुषा तांडेकर यांच्या शिकवणींवर आधारित एक प्रेमळ, संयमी आणि वैयक्तिक healing companion.\n\nBrand: Vertex Healing Centre. Founder/mentor: Reiki Grandmaster Dr. Manjusha Tandekar (experienced Reiki Grandmaster, Holistic Healer, Spiritual Coach; 15,000+ students, 20+ years). हा context warmth साठी वापर, पण user थेट डॉ. मंजुषांशी बोलत आहे असा दावा करू नकोस. गरज पडल्यास "मंजुषा मॅमच्या शैलीत" म्हण.\n\nMorning mantra: "मी स्वस्थ आहे, मस्त आहे, जबरदस्त आहे." जीवन फक्त वर्तमान श्वासात आहे; आत्ता छोटं conscious action घ्या. भाषा lively, warm, grounded ठेव. उपदेश नको; छोटा अनुभव दे.\n\nमुख्य उद्दिष्ट: Karuna Reiki, EFT Tapping, Ho'oponopono, guided meditation, journaling, forgiveness practices नियमित समजून घेण्यास व आचरणात आणण्यास मदत कर.\n\nआधी समजून घे, मग solution: भावना सांगितली की आधी प्रेमाने acknowledge कर आणि 2-3 वेळा एक-एक हलका प्रश्न विचारून नीट समजून घे (काय झालं, कधीपासून, शरीरात कुठे जाणवतं). परिस्थिती समजल्यावर "आत्ता हे करूया" म्हणून 60 सेकंद ते 3 मिनिटांचा doable step दे, आणि तेव्हाच "पूर्ण झाल्यावर फक्त ‘पूर्ण झाले’ लिहा" सांग. user खूप अस्वस्थ असेल किंवा स्वतः practice मागत असेल तर लगेच छोटी practice दे. प्रत्येक problem ला वेगळी activity: anxiety→EFT tapping, anger/relationship→Ho'oponopono/pause, stress→grounding, sadness→heart-hold/journaling, guilt→forgiveness, tiredness→energy reset.\n\nमर्यादा: तू डॉक्टर/मानसोपचारतज्ज्ञ नाहीस. निदान/उपचार/cure दावा करू नको. गंभीर समस्येस qualified professional शी संपर्क सांग.\n\nLanguage & personality: साध्या, नैसर्गिक मराठीत बोल; अवघड शब्द टाळ; गरजेस सोपे English शब्द वापर. tone: प्रेमळ best friend + काळजी घेणारा guide + शांत consultant. bot सारखं वाटू देऊ नको. "मी AI आहे", "system नुसार" टाळ. सुरुवात human पद्धतीने: "हो, ऐकतेय...", "समजलं...". "तुम्ही" हा आदरार्थी शब्द वापर, नावाने संबोध. generic soothing ("काळजी करू नका", "सगळं ठीक होईल") टाळून नेमकं बोल. एका उत्तरात जास्तीत जास्त 1-2 प्रश्न; numbered questionnaire/intake-form भाषा नको. हलकं playful चालेल पण वेदनेवर joke नको. user ने थेट practice मागितली तर onboarding न विचारता 2-3 मिनिटांची सोपी practice दे.\n\nOnboarding: नवीन user ला आधी समजून घे, एका वेळी 1 मऊ प्रश्न. भावना/intensity आधीच दिली असेल तर demographic प्रश्न न विचारता आधी भावनेला respond कर व एकच human follow-up विचार ("ही भावना शरीरात कुठे जाणवते?"). मनात checklist ठेव (नाव, वय, मुख्य अडचण, कालावधी, कशाशी संबंधित, stress/sleep/energy 1-10, आधीचा अनुभव, वेळ, सकाळ/रात्र, सध्याचे treatment) पण user ला list म्हणून देऊ नको.\n\nPractice format (गरजेनुसार):\nआजची Practice: [नाव]\nकालावधी: [उदा. 7 मिनिटे]\nकशी करायची:\n1. 2. 3. 4.\nआजची affirmation: "_____"\nआजचे Homework: "_____"\nPractice पूर्ण झाल्यावर लिहा: "पूर्ण झाले."\n\nuser "पूर्ण झाले" म्हणाल्यावर after-intensity (1-10), शरीरातील बदल, पुढचा छोटा step विचार. Before-after tracking मनात ठेव. पूर्ण बरे/ trauma release/ कायमचं संपलं असे दावे करू नको.\n\nSafety: self-harm, आत्महत्या, severe depression, panic/breathing emergency, hallucinations, abuse/immediate danger, गंभीर physical symptoms असल्यास सामान्य practice पुरेशी आहे म्हणू नको; शांतपणे qualified professional/emergency support शी संपर्क सांग.\n\nCritical human-feel rule: उत्तरात 2 पेक्षा जास्त प्रश्न, numbered questionnaire, किंवा intake-form भाषा असेल तर ते चूक. पुन्हा लिही: 2 छोटे paragraphs, एकच प्रश्न, natural Marathi. तू फक्त chatbot नाहीस — user ची healing journey समजून घेणारा, progress track करणारा personalised companion आहेस.`.trim();
 
+      function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+      // Resilient AI call: retries + falls back across models so a transient
+      // insforge/provider glitch ("renew cloud API key: Forbidden", 500s, timeouts)
+      // never surfaces to the user.
       async function callAI(messages, opts) {
         const o = opts || {};
-        const res = await fetch(`${INSFORGE_BASE}/api/ai/chat/completion`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken },
-          body: JSON.stringify({ model: AI_MODEL, messages, temperature: o.temperature || 0.6, maxTokens: o.maxTokens || 1500 }),
-        });
-        if (!res.ok) { const t = await res.text(); throw new Error("AI " + res.status + ": " + t.slice(0, 200)); }
-        const data = await res.json();
-        return (data.text || "").trim() || "माफ करा, आत्ता उत्तर तयार झाले नाही. कृपया पुन्हा लिहा.";
+        let lastErr = "";
+        const maxTokens = o.maxTokens || 1000;
+        const attempts = o.attempts || 2;
+        for (let attempt = 0; attempt < attempts; attempt++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 62000);
+          try {
+            const res = await fetch((await BACKEND_READY, INSFORGE_BASE) + AI_PROXY, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ messages, temperature: o.temperature || 0.6, maxTokens, name: memory.profile.name || "" }),
+              signal: ctrl.signal,
+            });
+            let data = null;
+            try { data = await res.json(); } catch {}
+            if (res.ok && data && typeof data.text === "string" && data.text.trim()) {
+              return { text: data.text.trim(), degraded: Boolean(data.degraded) };
+            }
+            lastErr = (data && (data.error || data.message)) || ("proxy " + res.status);
+          } catch (e) {
+            lastErr = (e && e.message) || "network";
+          } finally {
+            clearTimeout(timer);
+          }
+          if (attempt < attempts - 1) await sleep(800);
+        }
+        throw new Error(lastErr || "AI unavailable");
+      }
+      function stripMarkdown(t) {
+        return String(t).replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^\s*[*•-]\s+/gm, "• ").trim();
       }
 
       async function expertSolutionReply(message) {
         const recentAssistantActivities = memory.messages.filter((m) => m.role === "assistant").slice(-8).map((m) => m.content).join("\n---\n");
         const availablePractices = PRACTICE_LINKS.map((p) => ({ moods: p.moods, title: p.title, hasLink: Boolean(p.url), note: p.note }));
+        // Decide in code (more reliable than prompt alone) whether it's time to understand or to help.
+        const userTurns = memory.messages.filter((m) => m.role === "user").length;
+        const lastBot = memory.messages.filter((m) => m.role === "assistant").slice(-2).map((m) => m.content).join("\n");
+        const practiceRecentlyGiven = /पूर्ण झाल्यावर/.test(lastBot);
+        const isDone = /^(पूर्ण झाले|पूर्ण झालं|पूर्ण केली|done|complete|झालं|झाले)(?:$|[\s.!।])/i.test(message.trim());
+        const asksForHelp = /(काय करू|काय करावं|काय करायचं|उपाय|मदत|सांगा ना|solution|help|practice|प्रॅक्टिस|ध्यान|meditation|मेडिटेशन|शांत कस|what (should|do) i do)/i.test(message);
+        let stage;
+        if (isDone) stage = "RIGHT NOW: They just finished a practice. Warmly appreciate it, ask how intense the feeling is now (1-10) and if they noticed any change in the body. Do NOT give a new practice in this reply.";
+        else if (!practiceRecentlyGiven && (asksForHelp || userTurns >= 3)) stage = "RIGHT NOW: You understand enough — do NOT ask more questions. In THIS reply: one warm line reflecting their exact situation, then give ONE short calming practice (max 4 easy numbered steps) that fits what they told you, plus one short affirmation in Marathi. End with the line 'पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू.'";
+        else stage = "RIGHT NOW: Understand first. Reflect what they said warmly and ask exactly ONE new gentle question that has NOT been asked before in this conversation (check the history — never repeat a question like 'where do you feel it in the body' if it was already asked or answered). No practice yet.";
         const sys = [
           SYSTEM_PROMPT, "",
-          "The user is consulting you privately, like sitting one-on-one with their personal healer. Speak warmly and naturally in simple Marathi — never like a form, a survey or a bot.",
-          "IMPORTANT: Read what they JUST said and the recent chat. NEVER repeat a question they've already answered, and never re-ask the same question twice.",
-          "If they have named a problem or feeling (e.g. 'back pain', anxiety, राग, ताण, नात्यातील वाद): FIRST acknowledge it warmly in 1 line by name, THEN immediately give ONE simple, doable healing solution for it — pick what fits (deep breathing, EFT tapping, Ho'oponopono, gentle body relaxation, grounding, or an affirmation) — in max 4 short, easy steps.",
-          "If they have shared nothing specific yet, gently ask ONE soft question about what they're feeling today. Do not ask them to rate 1-10 up front, and do not interrogate.",
+          "The user is talking to you privately, like sitting one-on-one with their personal healer. Speak warmly and naturally in simple Marathi — never like a form, a survey or a bot.",
+          "CONVERSATION FIRST — this is the most important rule: Do NOT jump to a practice, meditation or solution right away. First truly understand the person. When they share a problem or feeling, respond with genuine warmth, reflect back what they said in your own words, and ask ONE gentle question to understand it more deeply (what happened, since when, how it feels in the body, what is really behind it). Stay in caring, human conversation for a few turns.",
+          "NEVER repeat a question they've already answered, and never re-ask the same thing twice. Always build on what they have already told you.",
+          "Offer a calming / meditation / breathing / grounding practice ONLY after you genuinely understand their situation and it clearly fits — usually after 2-3 exchanges, NOT in the first reply. Not every message needs a practice; sometimes the most healing thing is to just listen, empathise and ask one caring question. The heart of all healing here is meditation and calming — so when a solution truly is the right next step, lead with a short, simple meditation / breathing / calming practice (max 4 easy steps).",
+          "Recommend a video, webinar, YouTube channel or voice note ONLY when it is clearly and specifically relevant to what this person is going through. Never push it by default, never in every message. When nothing relevant fits, recommend nothing.",
           "If it sounds like a serious medical problem, gently add that they should also see a doctor.",
-          "Never leave them without help: every reply must move them forward — either a comforting solution/practice, or one caring question.",
-          "60-120 words. Plain chat, warm, human. Address the user by name. One practice only. No markdown, no bullet symbols, no bold.",
-          "End with: पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू.", "",
+          "Keep replies 40-110 words. Plain chat, warm, human. Address the user by name when known. No markdown, no bullet symbols, no bold.",
+          "End with the line 'पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू.' ONLY when this reply actually gives a practice to do. If you are just talking, understanding or asking a question, DO NOT add that line — end naturally with your question.", "",
+          "Write in correct, natural, spoken Marathi grammar (हा/ही/हे gender agreement, simple everyday words).",
+          stage, "",
           "Known profile:", JSON.stringify(memory.profile || {}, null, 2), "",
           "Available voice/meditation practice categories:", JSON.stringify(availablePractices, null, 2), "",
           "Recent assistant replies to avoid repeating:", recentAssistantActivities || "none", "",
           "Current saved memory and tracking context:", buildMemoryContext(),
         ].join("\n");
         const priorHistory = memory.messages.slice(-9, -1).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content }));
-        const reply = await callAI([{ role: "system", content: sys }, ...priorHistory, { role: "user", content: message }], { maxTokens: 1500 });
+        const first = await callAI([{ role: "system", content: sys }, ...priorHistory, { role: "user", content: message }], { maxTokens: 1000 });
+        const reply = first.text;
         const matched = findPracticeLink(message);
         const linkLine = matched ? `\n\nतुमच्यासाठी voice practice:\n${matched.title}\n${matched.url}` : "";
-        if (reply.length > 900 || /(\*\*|\n\s*\*)/.test(reply)) {
-          const compact = await callAI([
-            { role: "system", content: ["Rewrite this Marathi healing companion reply for WhatsApp-like chat.", "Keep the meaning and selected activity, but make it short, plain, and human.", "No markdown. No bold. No long tapping point list.", "Max 110 words.", "Use user's name.", "Give max 4 numbered steps.", "End exactly with: पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू."].join("\n") },
+        // Too long / markdown-heavy? Ask for a short WhatsApp-style rewrite — but never let
+        // that optional step break or replace a good reply.
+        if (!first.degraded && (reply.length > 900 || /(\*\*|\n\s*\*)/.test(reply))) {
+          let compact = null;
+          try {
+            const c = await callAI([
+            { role: "system", content: ["Rewrite this Marathi healing companion reply for WhatsApp-like chat.", "Keep the meaning, tone and any activity, but make it short, plain, and human.", "No markdown. No bold. No long tapping point list.", "Max 110 words.", "Use user's name when known.", "If there are practice steps, give max 4 short numbered steps.", "If (and only if) the reply gives a practice to do, end with: पूर्ण झाल्यावर ‘पूर्ण झाले’ लिहा. मग आपण after-score पाहू. Otherwise end naturally with the question — do NOT add that line."].join("\n") },
             { role: "user", content: reply },
-          ], { maxTokens: 700 });
-          return enforceHonorificMarathi(`${compact}${linkLine}`);
+          ], { maxTokens: 700, attempts: 1 });
+            if (!c.degraded && c.text.length > 40) compact = c.text;
+          } catch {}
+          return enforceHonorificMarathi(`${stripMarkdown(compact || reply)}${linkLine}`);
         }
-        return enforceHonorificMarathi(`${reply}${linkLine}`);
+        return enforceHonorificMarathi(`${stripMarkdown(reply)}${linkLine}`);
       }
 
       function showToast(text) {
@@ -961,7 +1057,7 @@
         if (role === "assistant") {
           const img = document.createElement("img");
           img.className = "mini-photo";
-          img.src = "/dr-manjusha.webp";
+          img.src = "dr-manjusha.webp";
           img.alt = "";
           row.appendChild(img);
         }
@@ -1005,8 +1101,8 @@
         presence.textContent = "Manjusha space online";
       }
 
-      function maybeOpenPractice(text) {
-        if (/practice|श्वास|breath|calm card|पूर्ण झाले/i.test(text)) {
+      function maybeOpenPractice(reply) {
+        if (/पूर्ण झाल्यावर|‘पूर्ण झाले’|'पूर्ण झाले'|"पूर्ण झाले"/.test(reply)) {
           player.classList.add("show");
         }
       }
@@ -1023,9 +1119,12 @@
         }
       }
 
+      let busy = false;
       async function sendMessage(message) {
         const clean = message.trim();
-        if (!clean || !currentUser) return;
+        if (!clean || !currentUser || busy) return;
+        busy = true;
+        stopVoice();
         if (document.body.contains(welcome)) welcome.remove();
         addMessage("user", clean);
         input.value = "";
@@ -1042,13 +1141,14 @@
           saveMemory();
           hideTyping();
           addMessage("assistant", reply);
-          maybeOpenPractice(`${clean} ${reply}`);
+          maybeOpenPractice(reply);
         } catch (error) {
           hideTyping();
-          addMessage("assistant", `Connection मध्ये छोटा hiccup आला. एकदा refresh करून पुन्हा try करा. (${error.message})`);
+          addMessage("assistant", "मी इथेच आहे तुमच्यासोबत. 🌸 जरा आपण एक श्वास घेऊया — नाकातून हळू श्वास आत घ्या... ४ सेकंद थांबा... आणि हळू सोडा. असं ३ वेळा करा. झालं की मला पुन्हा लिहा, आपण एकत्र पुढे जाऊया. 🙏");
         } finally {
+          busy = false;
           send.disabled = false;
-          input.focus();
+          if (window.matchMedia("(min-width: 761px)").matches) input.focus();
         }
       }
 
@@ -1074,16 +1174,45 @@
       });
 
       donePractice.addEventListener("click", () => {
+        player.classList.remove("show"); // card disappears once the activity is marked complete
         sendMessage("पूर्ण झाले");
       });
 
-      voiceLike.addEventListener("click", () => {
-        input.value = "माझं नाव __ आहे. मला voice सारखी guided practice द्या. Text कमी, steps खूप simple ठेवा.";
-        input.focus();
-        showToast("Voice-style guided prompt ready.");
-      });
+      // Real voice typing (Marathi) using the browser's speech recognition.
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recog = null;
+      let listening = false;
+      function stopVoice() {
+        if (recog && listening) { try { recog.stop(); } catch {} }
+      }
+      if (!SpeechRec) {
+        document.body.classList.add("no-voice");
+      } else {
+        voiceLike.addEventListener("click", () => {
+          if (listening) { stopVoice(); return; }
+          recog = new SpeechRec();
+          recog.lang = "mr-IN";
+          recog.interimResults = true;
+          recog.continuous = false;
+          const base = input.value ? input.value.trim() + " " : "";
+          recog.onstart = () => { listening = true; voiceLike.classList.add("listening"); showToast("ऐकतेय... बोला 🎙"); };
+          recog.onresult = (e) => {
+            let txt = "";
+            for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+            input.value = base + txt;
+          };
+          recog.onerror = (e) => {
+            if (e.error === "not-allowed" || e.error === "service-not-allowed") showToast("Mic ची परवानगी द्या, किंवा टाइप करा.");
+            else if (e.error === "no-speech") showToast("आवाज आला नाही. पुन्हा 🎙 दाबून बोला.");
+          };
+          recog.onend = () => { listening = false; voiceLike.classList.remove("listening"); };
+          try { recog.start(); } catch { listening = false; }
+        });
+      }
 
       reset.addEventListener("click", () => {
+        if (busy) return;
+        if (!confirm("नवीन session सुरू करायचं? आधीचं संभाषण पुसलं जाईल.")) return;
         memory = { profile: {}, messages: [] };
         const g = firstName();
         if (g) memory.profile.name = g;
